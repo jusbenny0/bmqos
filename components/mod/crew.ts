@@ -189,7 +189,7 @@ export const crewUsageHTML = (d: CrewUsageUi, range: "24h" | "7d", compact: bool
 
 
 /* ---------- Brain ---------- */
-const GROUP_COLOR: Record<string, string> = { projects: "#e0531f", projekty: "#e0531f", decisions: "#b8790f", rozhodnuti: "#b8790f", handoff: "#2f6fb3", voice: "#7a5cc4" };
+const GROUP_COLOR: Record<string, string> = { projects: "#e0531f", decisions: "#b8790f", handoff: "#2f6fb3", voice: "#7a5cc4" };
 export const nodeColor = (g: string): string => GROUP_COLOR[g] ?? "#282828";
 
 export const crewBrainHTML = (q: string, hits: BrainHit[] | null): string => {

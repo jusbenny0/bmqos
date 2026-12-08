@@ -66,6 +66,10 @@ jobs:
 
       - name: Build Docker image
         uses: docker/build-push-action@v5
+        env:
+          # Keep the build record (which embeds the push event payload) out of public logs.
+          DOCKER_BUILD_SUMMARY: false
+          DOCKER_BUILD_RECORD_UPLOAD: false
         with:
           context: .
           push: false

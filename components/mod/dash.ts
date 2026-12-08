@@ -90,7 +90,7 @@ export const loadTasksDash = (): void => {
 };
 
 /* ---------- Vault / Brain: search + graph preview ---------- */
-const GROUP_COLOR: Record<string, string> = { projects: "#e0531f", projekty: "#e0531f", decisions: "#b8790f", rozhodnuti: "#b8790f", handoff: "#2f6fb3", voice: "#7a5cc4" };
+const GROUP_COLOR: Record<string, string> = { projects: "#e0531f", decisions: "#b8790f", handoff: "#2f6fb3", voice: "#7a5cc4" };
 const graphPreview = (g: Graph): string => {
   if (!g.nodes.length) return "";
   const cx = 110, cy = 70, r = 48;
