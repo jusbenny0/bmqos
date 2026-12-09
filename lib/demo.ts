@@ -94,11 +94,16 @@ export const demoMachines = (): Machine[] => ["demo-1", "demo-2", "demo-3"].map(
 
 export const demoItems = (): Item[] => {
   const at = (h: number): string => new Date(Date.now() - h * 3_600_000).toISOString();
-  const mk = (id: string, state: Item["state"], type: Item["type"], project: string, text: string, h: number, q?: string): Item => ({
-    id: `demo:${id}`, source: "mine", owner: { kind: "you", name: "You" }, state, type, project, text, q, actions: [], href: "", at: at(h),
+  const mk = (id: string, state: Item["state"], type: Item["type"], project: string, text: string, h: number, q?: string, actions: Item["actions"] = []): Item => ({
+    id: `demo:${id}`, source: "mine", owner: { kind: "you", name: "You" }, state, type, project, text, q, actions, href: "", at: at(h),
   });
   return [
-    mk("1", "na-mne", "smer", "Mobile App", "Approve the new landing page copy", 1, "Ship the draft as is, or ask for another round?"),
+    // same question + decision buttons as the Home needs-you card: the shared renderer in items.ts
+    // picks these up automatically once the item carries both a question and real (non-"open") actions.
+    mk("1", "na-mne", "smer", "Mobile App", "Approve the new landing page copy", 1, "Ship the draft as is, or ask for another round?", [
+      { id: "ship", label: "Ship as is" },
+      { id: "another-round", label: "Ask for another round" },
+    ]),
     mk("2", "na-mne", "penize", "Acme Storefront", "Renew the example.com domain", 5),
     mk("3", "bezi", "obsah", "Mobile App", "Agent is drafting the weekly newsletter", 2),
     mk("4", "hotovo", "moje", "Acme Storefront", "Fix the checkout button on mobile", 30),

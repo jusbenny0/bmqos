@@ -60,23 +60,29 @@ const list = (tab: string, xs: Item[], sel: string): string => {
   return [...by].map(([p, g]) => `<div class="grp lbl">${esc(p)} · ${g.length}</div><ul class="wl">${g.map((i) => row(i, sel)).join("")}</ul>`).join("");
 };
 
-const button = (i: Item, a: Item["actions"][number]): string => {
+const button = (i: Item, a: Item["actions"][number], demo = false): string => {
   const num = /^card:/.test(i.id) ? ` data-v="${esc(a.id)}"` : "";
   if (a.id === "open") return `<a class="cta" href="#waiting&issue=${esc(i.id.replace(/^paperclip:/, ""))}">${esc(a.label)}</a>`;
   if (i.source === "social") return "";
-  return `<button class="cta${a.id === "snooze" || a.id === "handoff" || (i.source === "card" && a.id !== "1") ? " ghost" : ""}" data-ia="${i.source === "card" ? "card" : a.id}" data-id="${esc(i.id)}"${num} data-msg="${esc(a.label)}">${esc(a.label)}</button>`;
+  // demo decision buttons resolve locally (no network, see os.tsx [data-demo-ia]); everything else keeps the real act() flow
+  const attr = demo ? `data-demo-ia="${esc(a.id)}"` : `data-ia="${i.source === "card" ? "card" : a.id}"`;
+  return `<button class="cta${a.id === "snooze" || a.id === "handoff" || (i.source === "card" && a.id !== "1") ? " ghost" : ""}" ${attr} data-id="${esc(i.id)}"${num} data-msg="${esc(a.label)}">${esc(a.label)}</button>`;
 };
 
 const detail = (i: Item | undefined, tab: string, tk: TaskUi): string => {
   if (!i) return `<div class="dph"><h2>Select a task on the left</h2><p>The detail opens here.</p></div>`;
   const open = i.state === "na-mne" || i.state === "bezi";
+  // gated on the item's own data (a question + real decision actions, not just "open"/snooze/handoff) rather than
+  // a kind/source check, so live Paperclip/Crew cards (which only ever carry "open" or no actions) render unchanged.
+  const demoDecide = !!i.q && i.actions.some((a) => a.id !== "open");
   const sn = (days: number, label: string): string => `<button class="cta ghost" data-ia="snooze" data-id="${esc(i.id)}" data-days="${days}" data-msg="Snooze: ${label}">${label}</button>`;
-  const acts = i.actions.filter((a) => a.id !== "snooze").map((a) => button(i, a)).join("") + (open ? sn(1, "Snooze until tomorrow") + sn(7, "For a week") : "")
+  const acts = i.actions.filter((a) => a.id !== "snooze").map((a) => button(i, a, demoDecide)).join("") + (open ? sn(1, "Snooze until tomorrow") + sn(7, "For a week") : "")
     + (i.source === "social" ? `<a class="cta" href="#social">Open in Social</a>` : "")
     + (i.source === "crew" ? `<a class="cta" href="${esc(i.href)}">Open company task</a>` : "");
   const ext = ""; // Paperclip is just the engine running in the background: the owner handles everything in BMQOS, no outside link
   return `<div class="lbl"><span class="tag ${i.state === "na-mne" ? "a" : ""}">${TYPE[i.type]}</span><span>${esc(i.project)}</span></div>
  <h2>${esc(i.text)}</h2>
+ ${demoDecide ? `<div class="why"><div class="hint">${esc(i.q as string)}</div></div>` : ""}
  ${i.next ? `<div class="why"><div class="hint">${esc(i.next)}</div></div>` : ""}
  ${i.decidedByHermes ? `<div class="hint">Decided by Assistant · rule: ${esc(i.decidedByHermes.rule)}</div>` : ""}
  <div class="kv"><div><span class="lbl">Owner</span><b>${esc(i.owner.name)}</b></div><div><span class="lbl">Source</span><b>${SOURCE[i.source]}</b></div><div><span class="lbl">Age</span><b>${ago(i.at)}</b></div></div>

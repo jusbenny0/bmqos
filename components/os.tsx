@@ -774,6 +774,26 @@ export function Os({ name }: { name?: string }) {
     }
     const it = t.closest<HTMLElement>("[data-item]");
     if (it?.dataset.item) return go(`${s}&item=${encodeURIComponent(it.dataset.item)}`);
+    // Demo needs-you decision (lib/demo.ts item + components/mod/items.ts shared button renderer): resolves
+    // entirely client-side, nothing sent over the network. Brief confirmed state on the button itself first
+    // (fat-finger protection), then close the sheet and drop the item from the list.
+    const dia = t.closest<HTMLElement>("[data-demo-ia]");
+    if (dia?.dataset.demoIa && dia.dataset.id) {
+      const id = dia.dataset.id;
+      if (dia instanceof HTMLButtonElement && !dia.disabled) {
+        dia.disabled = true;
+        dia.textContent = `✓ ${dia.dataset.msg ?? dia.textContent ?? ""}`;
+        setTimeout(() => {
+          go(s);
+          setIx((o) => {
+            if (!o) return o;
+            const wasWaiting = o.list.find((x) => x.id === id)?.state === "na-mne";
+            return { ...o, n: Math.max(0, o.n - (wasWaiting ? 1 : 0)), list: o.list.filter((x) => x.id !== id) };
+          });
+        }, 400);
+      }
+      return;
+    }
     const ia = t.closest<HTMLElement>("[data-ia]");
     if (ia?.dataset.id) {
       const id = ia.dataset.id, op = ia.dataset.ia, msg = ia.dataset.msg ?? "Akce", done = () => void loadItems();
