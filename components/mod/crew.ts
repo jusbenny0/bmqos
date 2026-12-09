@@ -179,9 +179,12 @@ export const crewUsageHTML = (d: CrewUsageUi, range: "24h" | "7d", compact: bool
   const runs = u.byTask.length, per = runs ? u.total.cost_usd / runs : 0;
   const ceo = u.byEmployee.find((r) => /ceo/i.test(r.label));
   const k = (c: string, n: string, l: string): string => `<div class="kpi" style="--k:${c}"><b>${n}</b><span>${l}</span></div>`;
+  const bd = u.total.breakdown;
+  const breakdown = bd ? `<section class="dcard u-break"><h2>Cost breakdown</h2><div class="u-break-row"><span class="u-break-i"><b>${usd(bd.input)}</b><i>input</i></span><span class="u-break-i"><b>${usd(bd.output)}</b><i>output</i></span><span class="u-break-i"><b>${usd(bd.cache_read)}</b><i>cache read</i></span></div></section>` : "";
   return `<div class="screen page"><div class="col">${head}
 <div class="u-kpis">${k("var(--c1)", usd(u.total.cost_usd), range === "24h" ? "last 24 hours" : "last 7 days")}${k("var(--c3)", runs ? usd(per) : "–", `average per task · ${runs} tasks`)}${k("var(--c2)", ceo ? `${Math.round((ceo.cost_usd / (u.total.cost_usd || 1)) * 100)} %` : "–", "CEO share (planning)")}${k("var(--c4)", tok(u.total.tokens), "tokens")}</div>
 <section class="dcard u-chart"><h2>Spend over time</h2>${barChart(u.series, range === "24h")}</section>
+${breakdown}
 <div class="u-two"><section class="dcard"><h2>Who cost how much</h2>${donut(u.byEmployee.map((r, i) => ({ label: r.label, value: r.cost_usd, color: PAL6[i % 6], href: "#crew-team" })), usd(u.total.cost_usd), "total")}</section>
 <section class="dcard"><h2>Costliest tasks</h2>${shareBar(u.byTask.slice(0, 8), (r) => `#crew-tasks`)}</section></div>
 </div></div>`;

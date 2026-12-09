@@ -45,12 +45,41 @@ test("mock without CREW_API_URL has the contract shape", async () => {
   const team = await crew.team();
   assert.ok(team[0].tokens_today > 0);
   assert.ok(team.length >= 3);
+  assert.equal(team[0].name, "CEO"); // mock employee 1 is the CEO everywhere (task chain, task-brief copy, role)
   const u24 = await crew.usage("24h");
   assert.equal(u24.byEmployee.length, team.filter((m) => m.tokens_today > 0).length);
   const u7 = await crew.usage("7d");
   assert.equal(u7.byEmployee.length, team.length);
   assert.equal(u7.compare, null); // demo has no external comparison
   await assert.rejects(crew.task(999), (e: crew.CrewError) => e.status === 404);
+});
+test("mock: cost figures all derive from the same rate constants, never hardcoded dollars", async () => {
+  // compute expected cost for an arbitrary token count the same way lib/crew.ts does, from the
+  // exported RATE/SPLIT constants (not a hardcoded $ amount) – catches a future rate change that
+  // would otherwise "fix" a hardcoded-dollar test to match a wrong formula instead of failing it.
+  const expectCost = (tokens: number): number => {
+    const input = Math.round(tokens * crew.SPLIT.input), output = Math.round(tokens * crew.SPLIT.output);
+    const cacheRead = Math.round(tokens * crew.SPLIT.cacheRead), cacheWrite = Math.round(tokens * crew.SPLIT.cacheWrite);
+    return Math.round(((input * crew.RATE.input + output * crew.RATE.output + cacheRead * crew.RATE.cacheRead + cacheWrite * crew.RATE.cacheWrite) / 1e6) * 100) / 100;
+  };
+  assert.equal(crew.SPLIT.cacheWrite, 0); // explicit, currently-zeroed line – not omitted, see lib/crew.ts comment
+  const split = crew.splitTokens(123_456);
+  assert.equal(split.cost_usd, expectCost(123_456));
+  assert.equal(split.cache_write, 0);
+  assert.ok(split.input > split.output && split.input > split.cache_read); // input is the dominant share
+
+  const u24 = await crew.usage("24h");
+  const byTaskRow = u24.byTask.find((r) => r.id === 13)!;
+  assert.equal(byTaskRow.cost_usd, expectCost(crew.taskTokens(13)));
+  assert.ok(u24.total.breakdown); // Spend page breakdown: input/output/cache-read derived from the same rates
+  const expectInput = Math.round(((Math.round(u24.total.tokens * crew.SPLIT.input) * crew.RATE.input) / 1e6) * 100) / 100;
+  assert.equal(u24.total.breakdown!.input, expectInput);
+  assert.equal(u24.total.breakdown!.cache_write, 0);
+
+  // task detail cost comes from the task's own token row, not a fixed placeholder
+  const detail = await crew.task(13);
+  assert.equal(detail.tokens.cost_usd, expectCost(crew.taskTokens(13)));
+  assert.equal(detail.tokens.cost_usd, byTaskRow.cost_usd); // Spend "Costliest tasks" and the task sheet agree
 });
 test("mock: CEO chat returns a sample reply, brain search and graph have connected nodes", async () => {
   const r = await crew.chat("hi");
