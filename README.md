@@ -28,6 +28,14 @@ BMQOS runs by default without external dependencies, allowing instant evaluation
 
 ![BMQOS Home](docs/screenshots/home-1440.png)
 
+| Home (390 px) | Needs-you detail (390 px) |
+| --- | --- |
+| ![Home mobile](docs/screenshots/home-390.png) | ![Needs-you detail mobile](docs/screenshots/needs-you-detail-390.png) |
+
+| Spend | Team |
+| --- | --- |
+| ![Spend](docs/screenshots/spend-1440.png) | ![Team](docs/screenshots/team-1440.png) |
+
 Screenshots live in [`docs/screenshots/`](docs/screenshots/) (Home, Spend, Team, and the Needs-you detail sheet at both desktop and mobile widths).
 
 When backend credentials are not provided, BMQOS automatically populates realistic mock data for teams, cards, tasks, and system metrics.
