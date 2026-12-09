@@ -266,7 +266,7 @@ export function Os({ name }: { name?: string }) {
   };
 
   const ex = { card, playing, editing, live, soc, post, stor, tops, docs, proj, ix, push, tk,
-    crewTeam, crewTx: crewTxRef.current, crewSend, crewTasks, crewTaskDetail, crewTaskErr, crewUsage: crewUsageRef.current, crewBrainHits, crewNode, crewNodeErr, herm };
+    crewTeam, crewTx: crewTxRef.current, crewSend, crewTasks, crewTaskDetail, crewTaskErr, crewUsage: crewUsageRef.current, crewBrainHits, crewNode, crewNodeErr, herm, sim: snap?.sim };
   const social = route.s === "social";
   // an unfinished task brief must not disappear on data refresh: while the form is in progress (and tk doesn't change), keep the previous HTML
   const lastHtml = useRef({ html: "", tk });
@@ -743,6 +743,7 @@ export function Os({ name }: { name?: string }) {
     const sug = t.closest<HTMLElement>("[data-sug]");
     if (sug?.dataset.sug) { if (!busyRef.current) void sendChat(sug.dataset.sug); return; }
     if (t.closest("[data-cmdk]")) return void dispatchEvent(new CustomEvent("bmq:cmdk"));
+    if (t.closest("[data-sim]")) return void simToggle(!simOn);
     const dd = t.closest<HTMLElement>("[data-do]");
     if (dd?.dataset.do) return doAct(dd.dataset.do);
     const sc = t.closest<HTMLElement>("[data-scroll]");
@@ -874,7 +875,6 @@ export function Os({ name }: { name?: string }) {
           <div className="fr" style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: frame.herm }} />
         </>
       ) : snap ? <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: html }} /> : <div className="hint" style={{ padding: 40 }}>Loading…</div>}
-      {snap?.sim !== undefined && <button type="button" className="simbtn" onClick={() => void simToggle(!simOn)}>{simOn ? "■ Stop simulation" : "▶ Simulate a live run"}</button>}
       {step && <StepUp need={step.need} onClose={() => setStep(null)} onDone={() => { const r = step.retry; setStep(null); r(); }} />}
       <CmdK />
       {dlg && (

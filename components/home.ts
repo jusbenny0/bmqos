@@ -82,7 +82,7 @@ if (typeof document !== "undefined") document.addEventListener("click", (e) => {
 
 /* Home = dashboard in one view: Needs you → Running employees → Company tasks → Vault/Brain → Ops → Spend.
    DOM order = priority order on mobile (stack); on desktop the grid in dash.css lays it out. */
-export const home = (d: Snapshot, soc: number, hot = "", ix: { list: Item[] } | null = null): string => {
+export const home = (d: Snapshot, soc: number, hot = "", ix: { list: Item[] } | null = null, sim?: boolean): string => {
   const fire = fires(d);
   const cards = ix?.list ?? [];
   const n = cards.length;
@@ -101,7 +101,9 @@ export const home = (d: Snapshot, soc: number, hot = "", ix: { list: Item[] } | 
 
   const story = !ix ? "Loading…" : n ? `${n} ${plural(n, "item is waiting", "items are waiting", "items are waiting")} for your decision.` : "Nothing is waiting for you – agents are running on their own.";
   /* Workflow top to bottom: give the CEO a task → see the numbers → watch agent runs → on the right what's waiting for you and who's working now → spend at the bottom */
-  return `<div class="screen home dash"><div class="col">${hot}
+  /* Simulate button sticks to the top of the scrolling .screen itself (not a global fixed layer), so it never overlaps content and stays below the needs-you sheet (z-index 21). */
+  const simBtn = sim === undefined ? "" : `<div class="simrow"><button type="button" class="simbtn" data-sim aria-pressed="${sim}">${sim ? "■" : "▶"}<span class="simbtn-txt">${sim ? " Stop simulation" : " Simulate a live run"}</span></button></div>`;
+  return `<div class="screen home dash"><div class="col">${hot}${simBtn}
 <header class="d-hero"><div class="d-hero-t"><h1>Company overview</h1><p>${esc(story)}${fire.length ? ` <b class="hot">Needs attention: ${fire.length}.</b>` : ""}</p></div><div class="d-hero-in">${composerHTML()}</div></header>
 <section class="dcard d-spend"><h2>Spend<a class="lnk" href="#crew-usage">Details</a></h2><div id="d-usage">${usageDashHTML()}</div></section>
 <nav class="d-kpis" id="d-kpi" aria-label="Stats">${statsHTML()}</nav>

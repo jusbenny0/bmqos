@@ -249,6 +249,7 @@ kbd{font:600 15px var(--sans);color:var(--mute);border:1px solid var(--line2);bo
 @media (min-width:901px) and (max-width:1180px){.app{grid-template-columns:208px minmax(0,1fr)!important}.dash .col{padding:24px 24px 48px}}
 .cht,.cht-h,.chart{max-width:100%;min-width:0;overflow:hidden}.cht svg,.chart svg{max-width:100%;height:auto}
 img,svg{max-width:100%}
-.simbtn{position:fixed;right:16px;bottom:16px;z-index:40;font:inherit;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer}
+.simrow{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-end;pointer-events:none}
+.simbtn{pointer-events:auto;font:inherit;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(29,28,36,.06)}
 .simbtn:hover{border-color:currentColor}
-@media(max-width:700px){.simbtn{bottom:72px;right:12px}}
+@media(max-width:480px){.simbtn .simbtn-txt{display:none}.simbtn{padding:8px 10px}}

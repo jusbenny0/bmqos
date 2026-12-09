@@ -31,9 +31,11 @@ export function CmdK({ standalone = false }: { standalone?: boolean }) {
       else if (e.key === "Escape") close();
     };
     const openIt = (e: Event) => { const d = (e as CustomEvent<string | undefined>).detail; if (d) setQ(d); setOpen(true); };
+    const onHash = () => close();
     addEventListener("keydown", key);
     addEventListener("bmq:cmdk", openIt);
-    return () => { removeEventListener("keydown", key); removeEventListener("bmq:cmdk", openIt); };
+    addEventListener("hashchange", onHash);
+    return () => { removeEventListener("keydown", key); removeEventListener("bmq:cmdk", openIt); removeEventListener("hashchange", onHash); };
   }, [close, standalone]);
 
   useEffect(() => { if (open) { input.current?.focus(); setRec(recent()); } }, [open]);

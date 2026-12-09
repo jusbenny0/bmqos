@@ -21,7 +21,7 @@ import type { TaskDetail as CrewTaskDetail, BrainNode, BrainHit } from "@/lib/cr
 
 export interface Extra { card: Card | null; playing: string; editing: string; live: boolean; soc: number; post: boolean; stor: StorData | null; tops: Tops; docs: DocsData | null; proj: ProjData | null; ix: ItemsData | null; push: PushState | null; tk: TaskUi;
   crewTeam: CrewTeamUi | null; crewTx: CrewTxUi; crewSend: Record<string, CrewSendSt>; crewTasks: CrewTasksUi | null; crewTaskDetail: CrewTaskDetail | null; crewTaskErr: boolean; crewUsage: CrewUsageUi; crewBrainHits: BrainHit[] | null; crewNode: BrainNode | null; crewNodeErr: boolean;
-  herm: boolean }
+  herm: boolean; sim?: boolean }
 
 export interface Route { s: string; q: Record<string, string> }
 export const ST: Record<string, string> = { running: "running", idle: "idle", paused: "paused", error: "error" };
@@ -190,7 +190,7 @@ export const shell = (d: Snapshot, r: Route, compact: boolean, stale: string | n
     : r.s === "brand" ? brandHTML()
     : r.s === "crew-usage" ? crewUsageHTML(ex.crewUsage, r.q.range === "7d" ? "7d" : "24h", compact)
     : r.s === "crew-brain" ? crewBrainHTML(r.q.q ?? "", ex.crewBrainHits)
-    : home(d, ex.post ? ex.soc : 0, hot, ex.ix);
+    : home(d, ex.post ? ex.soc : 0, hot, ex.ix, ex.sim);
   const c = chrome(d, r, compact, stale, ex);
   return `<div class="app${ex.herm ? " herm-on" : ""}">${c.head}${body}${c.foot}</div>${c.ov}${hermPanel(r, ex.live, ex.herm)}`;
 };
