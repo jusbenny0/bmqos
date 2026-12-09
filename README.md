@@ -26,14 +26,26 @@ BMQOS operates out of the box in **zero-dependency Demo Mode** with simulated ag
 
 BMQOS runs by default without external dependencies, allowing instant evaluation:
 
-![BMQOS Demo Mode](docs/demo.png)
+![BMQOS Home](docs/screenshots/home-1440.png)
 
+Screenshots live in [`docs/screenshots/`](docs/screenshots/) (Home, Spend, Team, and the Needs-you detail sheet at both desktop and mobile widths).
 
 When backend credentials are not provided, BMQOS automatically populates realistic mock data for teams, cards, tasks, and system metrics.
 
 ---
 
 ## Quickstart
+
+### Fastest path: build + start
+
+```bash
+git clone https://github.com/jusbenny0/bmqos.git
+cd bmqos
+npm ci
+npm run build && npm start
+```
+
+Open `http://localhost:3000`. No `.env` is required — BMQOS starts in zero-dependency Demo Mode with no login. `npm start` runs the standalone server produced by `npm run build` (`next build` with `output: standalone`); `next start` alone does not work with that output mode.
 
 ### Option 1: Automated Setup (Recommended)
 

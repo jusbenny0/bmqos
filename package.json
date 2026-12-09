@@ -3,8 +3,8 @@
   "private": false,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "next build && rm -rf .next/standalone/public .next/standalone/.next/static && cp -r public .next/standalone/public && cp -r .next/static .next/standalone/.next/static",
+    "start": "node .next/standalone/server.js",
     "typecheck": "tsc --noEmit",
     "test": "OS_DEMO=0 OS_AUTH=password node --conditions react-server --import tsx --test tests/*.test.mts",
     "hash": "node scripts/hash.mjs",
