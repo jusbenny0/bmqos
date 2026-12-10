@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMQOS — control panel for a company run by AI agents</title>
+<meta name="description" content="BMQOS is an open-source executive control panel for running a company with AI agents: dashboard, unified inbox, approval cards, audit log and service telemetry. Starts in Demo Mode with simulated agents.">
+<meta name="theme-color" content="#fafafa">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BMQOS — control panel for a company run by AI agents">
+<meta property="og:description" content="Open-source control panel with dashboard, unified inbox, approval cards, audit log and service telemetry. Works out of the box in Demo Mode.">
+<meta property="og:url" content="https://github.com/jusbenny0/bmqos">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e0e0e'/%3E%3Ctext x='16' y='23.5' font-family='Arial,Helvetica,sans-serif' font-size='21' font-weight='700' text-anchor='middle' fill='%23fff'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="mark" href="#top" id="top">BMQOS</a>
+  <nav aria-label="Main">
+    <a href="#install">Install</a>
+    <a href="https://github.com/jusbenny0/bmqos">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div class="hero-copy">
+    <h1 class="rise">Run your company with AI agents from one control panel.</h1>
+    <p class="lead rise d1">BMQOS is an open-source executive control panel for a company powered by AI agents: a real-time dashboard, unified inbox, approval cards for sensitive actions, audit logging and service telemetry in a single interface. It works out of the box in Demo Mode with simulated agents and metrics, and switches to live operations when you connect your agent backends.</p>
+    <div class="cta rise d2">
+      <a class="btn btn-primary" href="#install">Install</a>
+      <a class="btn btn-ghost" href="https://github.com/jusbenny0/bmqos">View on GitHub</a>
+    </div>
+  </div>
+  <figure class="shot rise d3">
+    <img src="img/overview.webp" width="1440" height="900" alt="BMQOS company overview: AI workforce dashboard with agents, spend and runs" fetchpriority="high">
+  </figure>
+</div>
+
+<section aria-labelledby="features-h">
+  <div class="wrap">
+    <div class="sec-head"><div>
+      <p class="sec-label">What it does</p>
+      <h2 id="features-h">One interface for the whole agent team.</h2>
+    </div></div>
+
+    <article class="feat">
+      <div class="feat-text">
+        <h3>AI workforce dashboard</h3>
+        <p>Track active agents, real-time token spend, current tasks and heartbeat status. Give the CEO agent a task and follow progress per goal, from running to done.</p>
+      </div>
+      <figure class="shot"><img src="img/goals.webp" width="1440" height="900" loading="lazy" alt="Goals view: tasks grouped by goal with progress bars"></figure>
+    </article>
+
+    <article class="feat flip">
+      <div class="feat-text">
+        <h3>Unified inbox and approval cards</h3>
+        <p>Review and approve agent requests such as deployments, expenditures and public releases with interactive choice cards. A tiered security barrier gates every action:</p>
+        <ul class="tiers">
+          <li><b>Tier 1</b><span>Reversible operations</span></li>
+          <li><b>Tier 2</b><span>Step-up 2FA</span></li>
+          <li><b>Tier 3</b><span>Confirmation</span></li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="img/inbox.webp" width="1440" height="900" loading="lazy" alt="Unified inbox with approval cards for agent requests"></figure>
+    </article>
+
+    <article class="feat">
+      <div class="feat-text">
+        <h3>Team of agents</h3>
+        <p>See every agent with its role, its current task and its token use, backed by native support for task queues, knowledge base search and decision logging.</p>
+      </div>
+      <figure class="shot"><img src="img/team.webp" width="1440" height="900" loading="lazy" alt="Team view listing agents with roles, current tasks and token use"></figure>
+    </article>
+
+    <article class="feat flip">
+      <div class="feat-text">
+        <h3>Services and telemetry</h3>
+        <p>Real-time visibility into service health, deployments and infrastructure machines.</p>
+      </div>
+      <figure class="shot"><img src="img/services.webp" width="1440" height="900" loading="lazy" alt="Services view with health status, deployments and machines"></figure>
+    </article>
+
+    <ul class="extras" aria-label="Also included">
+      <li>Live agent chat</li>
+      <li>Desktop companion (Tauri)</li>
+      <li>Audit log with hash chaining</li>
+      <li>Demo Mode</li>
+    </ul>
+  </div>
+</section>
+
+<section id="install" aria-labelledby="install-h">
+  <div class="wrap">
+    <div class="sec-head"><div>
+      <p class="sec-label">Quickstart</p>
+      <h2 id="install-h">Install in a few commands.</h2>
+    </div></div>
+
+    <div class="opts">
+      <div class="opt">
+        <h3><span>Option 1</span>Automated Setup (Recommended)</h3>
+        <p>Run the interactive setup wizard or tell your coding agent to run it:</p>
+<pre><code>git clone https://github.com/jusbenny0/bmqos.git
+cd bmqos
+npm run setup
+# or: ./scripts/setup.sh</code></pre>
+        <p>For non-interactive setup (e.g. for CI or automated agent execution):</p>
+<pre><code># Local development mode (no login, bound to 127.0.0.1)
+npm run setup -- --yes --mode=local
+
+# VPS / Server mode with password authentication
+npm run setup -- --yes --mode=server --auth=password --password="your-secure-password"</code></pre>
+        <p>See the <a href="https://github.com/jusbenny0/bmqos/blob/main/docs/install.md">Installation Guide</a> for full argument options.</p>
+      </div>
+      <div class="opt">
+        <h3><span>Option 2</span>Docker Compose</h3>
+        <p>Start BMQOS using Docker in a single command:</p>
+<pre><code>git clone https://github.com/jusbenny0/bmqos.git
+cd bmqos
+docker compose up -d</code></pre>
+        <p>Open <code>http://localhost:3000</code> in your browser. Persistent database storage is preserved in the <code>bmqos-data</code> volume.</p>
+      </div>
+      <div class="opt">
+        <h3><span>Option 3</span>Manual Installation</h3>
+<pre><code># 1. Clone repository
+git clone https://github.com/jusbenny0/bmqos.git
+cd bmqos
+
+# 2. Install dependencies (Node.js 22 or 24 required)
+npm ci
+
+# 3. Create environment configuration
+cp .env.example .env
+
+# 4. Optional: Configure authentication
+# By default BMQOS runs with open access on localhost.
+# To enable password protection:
+# npm run hash -- 'your-secure-password'
+# Edit .env and set OS_AUTH=password, OS_PASSWORD_HASH, and OS_SESSION_SECRET
+
+# 5. Start development server
+npm run dev</code></pre>
+        <p>Visit <code>http://localhost:3000</code> to access the dashboard.</p>
+      </div>
+    </div>
+
+    <div class="install-foot">
+      <a href="https://github.com/jusbenny0/bmqos/tree/main/docs">Read the documentation</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>MIT License</span>
+    <div class="foot-links">
+      <a href="https://github.com/jusbenny0/bmqos">GitHub</a>
+      <a href="https://github.com/jusbenny0/bmqos/tree/main/docs">Documentation</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

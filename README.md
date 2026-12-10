@@ -3,6 +3,8 @@
 > **Quick Setup Directive:**
 > Tell your agent: `install github.com/jusbenny0/bmqos`
 
+**Website: [bmqos.bmq.cz](https://bmqos.bmq.cz)**
+
 **BMQOS** is an open-source executive control panel and operating system designed for running a company powered by autonomous AI agents. It provides a real-time command dashboard, unified inbox, agent task orchestration, sensitive action approval cards, audit logging, and service telemetry in a single interface.
 
 BMQOS operates out of the box in **zero-dependency Demo Mode** with simulated agents and metrics, and seamlessly transitions to live operations when connected to your AI agent backends.
